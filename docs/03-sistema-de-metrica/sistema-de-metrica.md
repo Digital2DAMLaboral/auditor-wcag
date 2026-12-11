@@ -316,5 +316,4 @@ Las fuentes siguientes sirven de base para las categorías, los principios y la 
 9. ETSI. *EN 301 549 — Accessibility requirements for ICT products and services*.  
    https://www.etsi.org/standards  
    Fecha de consulta: 11 de diciembre de 2026.
-
 **Nota metodológica:** antes de utilizar el sistema para comparar auditorías reales, el equipo deberá probar las categorías y sus pesos con un conjunto de páginas representativas. Cualquier modificación de pesos, umbrales o comprobaciones deberá quedar registrada y fechada.
