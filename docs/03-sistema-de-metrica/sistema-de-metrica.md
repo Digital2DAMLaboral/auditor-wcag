@@ -2,347 +2,319 @@
 
 ## 1. Introducción
 
-Un sistema de métrica de accesibilidad web permite evaluar de forma objetiva el grado de cumplimiento de los criterios de accesibilidad de una página o aplicación web.
+Este documento define una propuesta de sistema de métricas para evaluar la accesibilidad de páginas y aplicaciones web. Su finalidad es transformar las comprobaciones realizadas por el auditor en resultados comprensibles, comparables y útiles para priorizar mejoras.
 
-Su finalidad es establecer un conjunto de indicadores, reglas y procedimientos que permitan identificar problemas de accesibilidad, medir su gravedad, comparar resultados y comprobar la evolución de un sitio web después de aplicar mejoras.
+El sistema se construye a partir de los dos apartados anteriores del proyecto:
 
-En el desarrollo de un auditor WCAG, el sistema de métrica es especialmente importante porque transforma los resultados técnicos de las comprobaciones en información comprensible y útil para los desarrolladores, responsables del proyecto y usuarios.
+- **01. Estándares y referentes:** proporciona la base técnica, especialmente WCAG 2.2, sus cuatro principios POUR y sus niveles de conformidad A, AA y AAA. También recoge referentes relacionados, como WAI-ARIA y EN 301 549.
+- **02. SOTA (estado del arte):** destaca la importancia de combinar comprobaciones técnicas con revisión manual y evaluación centrada en la experiencia de las personas usuarias. También describe WCAG 3 como un trabajo en desarrollo, por lo que no se utiliza como base normativa de la puntuación propuesta.
 
-El sistema debe basarse principalmente en las pautas WCAG 2.2, publicadas por el W3C, y tener en cuenta sus cuatro principios fundamentales:
+La escala de 0 a 10 descrita en este documento es una **propuesta interna del proyecto**. No es una escala oficial del W3C, no sustituye los niveles de conformidad WCAG y no permite declarar por sí sola que una web cumple la normativa.
 
-Perceptible: la información y los componentes de la interfaz deben poder percibirse.
+## 2. Objetivos del sistema de métricas
 
-Operable: los componentes y la navegación deben poder utilizarse.
+El sistema tiene los siguientes objetivos:
 
-Comprensible: la información y el funcionamiento deben resultar comprensibles.
+1. Evaluar de forma ordenada diferentes aspectos de la accesibilidad web.
+2. Relacionar cada comprobación con el criterio WCAG o referente técnico correspondiente.
+3. Identificar los problemas detectados y su posible impacto sobre las personas usuarias.
+4. Obtener una puntuación orientativa de 0 a 10 que facilite la lectura general de los resultados.
+5. Priorizar las correcciones según la gravedad de los problemas.
+6. Comparar auditorías de una misma web a lo largo del tiempo, siempre que se mantengan condiciones equivalentes.
+7. Mostrar qué aspectos se han comprobado y cuáles necesitan revisión manual.
 
-Robusto: el contenido debe poder interpretarse correctamente mediante diferentes tecnologías, incluidos los productos de apoyo.
+La puntuación debe acompañarse siempre del detalle de los errores. Un único número no explica por sí solo las barreras que puede encontrar una persona al utilizar una página.
 
-El sistema de métricas permite transformar las observaciones de una auditoría en resultados organizados. De esta forma, no solo se identifican problemas concretos, sino que también se puede comparar el estado de distintas páginas y comprobar si las mejoras aplicadas producen avances.
+## 3. Base técnica y relación con WCAG
 
-## 2. Objetivos del sistema de métrica
+La referencia principal para las comprobaciones es **WCAG 2.2**. Sus criterios se organizan en torno a cuatro principios:
 
-El sistema de métrica tiene los siguientes objetivos:
+- **Perceptible:** la información y los componentes deben poder percibirse.
+- **Operable:** la navegación y los componentes deben poder utilizarse.
+- **Comprensible:** la información y el funcionamiento deben poder entenderse.
+- **Robusto:** el contenido debe poder interpretarse mediante diferentes agentes de usuario y tecnologías de asistencia.
 
-Medir el nivel de accesibilidad de una página web mediante indicadores verificables.
+Cada comprobación del auditor debe asociarse, cuando corresponda, con un criterio de éxito WCAG y con su nivel de conformidad (A, AA o AAA). También puede anotarse el referente relacionado, por ejemplo WAI-ARIA cuando se evalúe la semántica y el estado de un componente interactivo.
 
-Detectar errores que dificulten el acceso o la utilización del contenido.
+Los niveles A, AA y AAA son niveles oficiales de conformidad de WCAG. La puntuación de 0 a 10 que se propone aquí es independiente y no equivale a ninguno de ellos.
 
-Clasificar los problemas según su gravedad y su impacto potencial.
+## 4. Categorías de evaluación y ponderación
 
-Facilitar la comparación entre diferentes páginas o versiones de un mismo sitio web.
+Se proponen cinco categorías. Sus pesos suman el 100 % y determinan cuánto contribuye cada categoría a la puntuación final.
 
-Proporcionar información útil para priorizar las correcciones.
+| Categoría | Qué se evalúa | Peso |
+|---|---|---:|
+| 1. Estructura y contenido | Encabezados, estructura semántica, idioma, textos alternativos y nombres descriptivos de enlaces y controles. | 20 % |
+| 2. Percepción visual | Contraste, uso del color, legibilidad, foco visible y adaptación visual del contenido. | 20 % |
+| 3. Navegación e interacción | Uso mediante teclado, orden y visibilidad del foco, enlaces, botones, controles y ausencia de trampas de teclado. | 25 % |
+| 4. Formularios y comprensión | Etiquetas, instrucciones, identificación de campos obligatorios y mensajes de error comprensibles. | 15 % |
+| 5. Compatibilidad y robustez | HTML semántico, uso adecuado de ARIA, nombres y estados accesibles y compatibilidad con tecnologías de asistencia. | 20 % |
+| **Total** | | **100 %** |
 
-Comprobar si las mejoras aplicadas producen resultados positivos.
+### 4.1. Justificación de las categorías y sus pesos
 
-Generar informes que permitan conocer el estado general de accesibilidad de un sitio web.
+- **Estructura y contenido (20 %):** la estructura semántica y las alternativas textuales permiten acceder a la información mediante diferentes formas de presentación. Esta categoría se relaciona especialmente con el principio perceptible y con criterios de WCAG sobre contenido no textual y estructura.
+- **Percepción visual (20 %):** el contraste, el uso del color y la legibilidad influyen en la posibilidad de percibir la información. También se incluyen aspectos de presentación y foco que ayudan a localizar los elementos.
+- **Navegación e interacción (25 %):** recibe el peso mayor porque una persona debe poder recorrer la página y utilizar sus funciones. Las barreras de teclado, foco o interacción pueden impedir completar tareas esenciales. Se relaciona principalmente con el principio operable.
+- **Formularios y comprensión (15 %):** los formularios requieren etiquetas, instrucciones y mensajes claros. Los errores en ellos pueden impedir completar procesos, por lo que se relacionan con el principio comprensible.
+- **Compatibilidad y robustez (20 %):** la semántica correcta y la comunicación de nombres, roles y estados permiten que los navegadores y las tecnologías de asistencia interpreten los componentes. Se relaciona con el principio robusto.
 
-El sistema no debe limitarse a mostrar una puntuación numérica. También debe explicar qué problemas se han encontrado, dónde aparecen y qué acciones pueden ayudar a solucionarlos.
+Los pesos son una decisión metodológica del proyecto, basada en los principios y áreas de evaluación descritos en los documentos 01 y 02. WCAG no establece estos porcentajes. Se podrán revisar si las pruebas del proyecto muestran que alguna categoría necesita mayor o menor importancia, pero cualquier cambio deberá documentarse para que las auditorías sigan siendo comparables.
 
-## 3. Indicadores de accesibilidad
+## 5. Estados de las comprobaciones
 
-Los indicadores son las medidas utilizadas para evaluar el estado de accesibilidad de una página web.
+Cada comprobación debe registrarse con uno de estos estados:
 
-Para que sean útiles, deben ser claros, medibles y estar relacionados con criterios concretos de accesibilidad.
+| Estado | Significado | Tratamiento en el cálculo |
+|---|---|---|
+| Correcto | La comprobación se ha superado. | Se considera superada. |
+| Error | Se ha detectado un incumplimiento. | Se considera no superada. |
+| No aplicable | La comprobación no corresponde al contenido evaluado. | Se excluye del cálculo. |
+| Revisión manual | Se necesita intervención humana para confirmar el resultado. | No se considera superada ni fallida hasta completar la revisión. |
 
-### 3.1. Indicadores de estructura y contenido
+Las comprobaciones pendientes de revisión manual deben aparecer en el informe y en el indicador de cobertura. No deben contarse como correctas por el hecho de que el análisis automático no haya detectado un error.
 
-Evalúan si la información está correctamente organizada y puede interpretarse mediante tecnologías de apoyo.
+## 6. Gravedad de los errores
 
-Algunos indicadores son:
+Además del estado, cada error debe recibir un nivel de gravedad orientativo:
 
-Existencia de títulos y encabezados correctamente estructurados.
-
-Uso adecuado de los elementos HTML semánticos.
-
-Presencia de textos alternativos en imágenes informativas.
-
-Identificación de los idiomas del contenido.
-
-Existencia de etiquetas descriptivas en enlaces y botones.
-
-### 3.2. Indicadores de percepción visual
-
-Permiten comprobar si los elementos visuales pueden distinguirse y comprenderse correctamente.
-
-Entre ellos destacan:
-
-Contraste entre el texto y el fondo.
-
-Tamaño y legibilidad del texto.
-
-Uso del color para transmitir información.
-
-Visibilidad de los elementos importantes.
-
-Adaptación del contenido a diferentes tamaños de pantalla.
-
-### 3.3. Indicadores de navegación e interacción
-
-Evalúan si los usuarios pueden navegar e interactuar con la página mediante diferentes métodos de entrada.
-
-Se pueden medir aspectos como:
-
-Posibilidad de navegar utilizando únicamente el teclado.
-
-Visibilidad del indicador de foco.
-
-Orden lógico de navegación.
-
-Existencia de enlaces y botones accesibles.
-
-Ausencia de trampas de teclado.
-
-Funcionamiento adecuado de los elementos interactivos.
-
-### 3.4. Indicadores de formularios
-
-Los formularios son elementos especialmente importantes porque pueden impedir que una persona complete una tarea si no están correctamente diseñados.
-
-Se deben comprobar aspectos como:
-
-Existencia de etiquetas asociadas a los campos.
-
-Identificación clara de los campos obligatorios.
-
-Mensajes de error comprensibles.
-
-Instrucciones suficientes para completar los campos.
-
-Identificación accesible de los controles.
-
-### 3.5. Indicadores de compatibilidad
-
-Evalúan si la página utiliza correctamente los estándares web y puede interpretarse mediante diferentes navegadores y tecnologías de apoyo.
-
-Algunos indicadores son:
-
-Uso correcto de HTML.
-
-Uso adecuado de atributos ARIA cuando sean necesarios.
-
-Identificación de los componentes y sus estados.
-
-Compatibilidad con lectores de pantalla.
-
-Comportamiento consistente de los componentes interactivos.
-
-## 4. Clasificación de los resultados
-
-Para facilitar la interpretación de los resultados, el auditor debe clasificar cada comprobación realizada.
-
-Se propone utilizar cuatro estados:
-
-| Estado | Significado |
-| --- | --- |
-| Correcto | La comprobación se ha superado. |
-| Error | Se ha detectado un incumplimiento. |
-| No aplicable | La comprobación no corresponde al contenido evaluado. |
-| Revisión manual | Se necesita intervención humana para confirmar el resultado. |
-
-Esta clasificación permite diferenciar entre los problemas detectados automáticamente y aquellos que requieren una evaluación más profunda.
-
-Es importante señalar que una comprobación automática no puede determinar por sí sola el cumplimiento completo de todos los criterios WCAG.
-
-## 5. Clasificación de la gravedad de los errores
-
-No todos los errores de accesibilidad tienen el mismo impacto. Por ello, se propone clasificarlos en diferentes niveles de gravedad.
-
-| Nivel | Descripción | Prioridad |
-| --- | --- | --- |
+| Nivel | Descripción | Prioridad recomendada |
+|---|---|---|
 | Crítico | Impide realizar una función esencial o acceder a información importante. | Muy alta |
 | Alto | Dificulta considerablemente la navegación o el uso de una funcionalidad. | Alta |
 | Medio | Genera obstáculos, aunque existen alternativas o formas de continuar. | Media |
 | Bajo | Supone un problema menor que puede afectar a la comodidad o comprensión. | Baja |
 
-Esta clasificación es una propuesta de gestión del proyecto y no una escala oficial establecida por WCAG.
+Esta clasificación es una propuesta de gestión del proyecto y no una escala oficial de WCAG. La gravedad debe determinarse teniendo en cuenta el contexto, el elemento afectado, la función que cumple y el impacto potencial sobre las personas usuarias.
 
-La gravedad debe determinarse teniendo en cuenta el contexto, el contenido afectado, la función del elemento y el impacto que puede tener sobre las personas usuarias.
+La gravedad se utiliza para ordenar las correcciones y explicar los resultados. No modifica directamente la fórmula de puntuación de este documento, porque la ponderación ya se realiza mediante las categorías. De este modo se evita penalizar dos veces un mismo problema sin una regla definida.
 
-## 6. Sistema de puntuación
+## 7. Cálculo de la puntuación de 0 a 10
 
-Para ofrecer una visión general del estado de accesibilidad, el auditor puede utilizar una puntuación porcentual basada en las comprobaciones aplicables que hayan podido evaluarse.
+### 7.1. Puntuación de cada categoría
 
-Una fórmula posible sería:
+Para cada categoría se calcula el porcentaje de comprobaciones superadas entre las comprobaciones que sí se han podido evaluar:
 
-\[ \text{Porcentaje de cumplimiento} = \frac{\text{Comprobaciones superadas}} {\text{Comprobaciones evaluables}} \times 100 \]
+\[
+\text{Porcentaje de la categoría} =
+\frac{\text{Comprobaciones correctas}}
+{\text{Comprobaciones evaluables}} \times 100
+\]
 
-Por ejemplo, si se realizan 40 comprobaciones evaluables y 32 se superan:
+Se consideran evaluables las comprobaciones con estado **Correcto** o **Error**. Se excluyen las marcadas como **No aplicable** y las que continúan en **Revisión manual**.
 
-\[ \frac{32}{40}\times100=80\% \]
+El porcentaje se convierte a una puntuación de 0 a 10:
 
-El resultado sería un 80 % de comprobaciones superadas.
+\[
+\text{Puntuación de la categoría} =
+\frac{\text{Porcentaje de la categoría}}{10}
+\]
 
-Es importante excluir del cálculo las comprobaciones marcadas como «No aplicable» y no contabilizar como superadas las que necesitan revisión manual.
+Por ejemplo, si en una categoría se han evaluado 20 comprobaciones y 16 son correctas:
 
-La puntuación debe presentarse como un indicador orientativo del resultado de las pruebas realizadas, no como una certificación oficial de conformidad WCAG.
+\[
+\frac{16}{20}\times100=80\%
+\]
 
-### 6.1. Interpretación de la puntuación
+La puntuación de esa categoría sería:
 
-Se propone la siguiente escala orientativa:
+\[
+\frac{80}{10}=8,0
+\]
 
-| Puntuación | Interpretación |
-| --- | --- |
-| 90–100 % | Resultado favorable |
-| 75–89 % | Necesita algunas mejoras |
-| 50–74 % | Presenta problemas importantes |
-| 0–49 % | Necesita mejoras prioritarias |
+Si una categoría no tiene comprobaciones evaluables, se indicará como **sin datos** y no se le asignará una puntuación de cero.
 
-Estos intervalos son una propuesta interna del proyecto. No equivalen a los niveles de conformidad A, AA o AAA de WCAG.
+### 7.2. Puntuación global ponderada
 
-## 7. Niveles de conformidad WCAG
+La puntuación final se obtiene multiplicando la puntuación de cada categoría por su peso y sumando los resultados. Los pesos se expresan como valores decimales:
 
-El auditor debe tener en cuenta los tres niveles de conformidad establecidos por WCAG:
+\[
+\begin{aligned}
+\text{Puntuación global} ={}&
+(Estructura \times 0,20)\\
+&+(Percepción\ visual \times 0,20)\\
+&+(Navegación \times 0,25)\\
+&+(Formularios \times 0,15)\\
+&+(Compatibilidad \times 0,20)
+\end{aligned}
+\]
 
-Nivel A: incluye los requisitos básicos de accesibilidad. Su incumplimiento puede provocar barreras importantes.
+El resultado se expresa sobre 10 y se redondea a un decimal.
 
-Nivel AA: incorpora requisitos adicionales para mejorar la accesibilidad y suele ser el nivel de referencia en muchas obligaciones normativas.
+**Ejemplo:** una auditoría obtiene estas puntuaciones:
 
-Nivel AAA: establece requisitos más exigentes que proporcionan un mayor nivel de accesibilidad.
+| Categoría | Puntuación | Peso | Aportación |
+|---|---:|---:|---:|
+| Estructura y contenido | 8,0 | 0,20 | 1,60 |
+| Percepción visual | 7,0 | 0,20 | 1,40 |
+| Navegación e interacción | 6,0 | 0,25 | 1,50 |
+| Formularios y comprensión | 9,0 | 0,15 | 1,35 |
+| Compatibilidad y robustez | 8,0 | 0,20 | 1,60 |
+| **Total** | | **1,00** | **7,45** |
 
-El sistema de métrica debe identificar a qué criterio WCAG corresponde cada comprobación y qué nivel de conformidad tiene asociado.
+La puntuación global sería **7,5 sobre 10**, redondeada a un decimal.
 
-No se debe confundir una puntuación porcentual con el cumplimiento de un nivel WCAG. Para declarar conformidad es necesario evaluar los requisitos aplicables conforme a las reglas oficiales de WCAG.
+### 7.3. Categorías sin datos y cobertura
 
-## 8. Metodología de evaluación
+Si una categoría no contiene comprobaciones evaluables, no se debe asignar automáticamente un cero ni ocultar la falta de información. Se indicará como «sin datos».
 
-El proceso de evaluación debe seguir una serie de fases para garantizar que los resultados sean organizados y comparables.
+En ese caso, la puntuación global se calculará únicamente con las categorías que sí tengan datos, ajustando proporcionalmente sus pesos para que sumen el 100 %. El informe deberá advertir expresamente de que la puntuación se ha calculado con una evaluación parcial.
 
-### 8.1. Selección de páginas
+También se indicará la cobertura de la auditoría:
 
-En primer lugar, se deben seleccionar las páginas que van a analizarse.
+\[
+\text{Cobertura} =
+\frac{\text{Comprobaciones evaluadas}}
+{\text{Comprobaciones aplicables previstas}} \times 100
+\]
 
-Es recomendable incluir diferentes tipos de contenido y funcionalidades, como:
+Las comprobaciones evaluadas son las que han terminado con estado Correcto o Error. Las revisiones manuales pendientes se muestran aparte y no se incluyen como evaluadas.
 
-Página principal.
+## 8. Interpretación de la puntuación
 
-Páginas informativas.
+Se propone la siguiente interpretación interna:
 
-Formularios.
+| Puntuación | Interpretación | Acción recomendada |
+|---|---|---|
+| 9,0–10 | Resultado muy favorable | Mantener las buenas prácticas y revisar los errores restantes. |
+| 7,0–8,9 | Resultado favorable con mejoras | Corregir los errores detectados y revisar los elementos pendientes. |
+| 5,0–6,9 | Necesita mejoras importantes | Planificar correcciones y priorizar los errores de gravedad alta y crítica. |
+| 0–4,9 | Necesita mejoras prioritarias | Abordar primero las barreras que impiden acceder a información o funciones esenciales. |
 
-Páginas con imágenes y contenido multimedia.
+Estos intervalos son umbrales propuestos para interpretar la puntuación interna del proyecto. No proceden de WCAG ni equivalen a los niveles A, AA o AAA. Una puntuación alta tampoco garantiza conformidad: para declarar un nivel WCAG es necesario evaluar todos los criterios aplicables según las reglas oficiales de conformidad.
 
-Páginas con elementos interactivos.
+## 9. Relación con WCAG 2.2 y evolución descrita en el SOTA
 
-### 8.2. Análisis automático
+La puntuación propuesta utiliza WCAG 2.2 como referencia técnica porque es el estándar publicado que los documentos 01 y 02 identifican como base operativa del auditor.
 
-El auditor ejecutará las comprobaciones que puedan realizarse automáticamente.
+El SOTA también recoge la evolución de WCAG 3.0 y su enfoque basado en resultados y niveles de reporte. Sin embargo, el propio documento lo presenta como un trabajo en desarrollo. Por tanto, este sistema no aplica el modelo de WCAG 3 ni utiliza sus posibles niveles o etiquetas como si fueran requisitos definitivos.
 
-Por ejemplo:
+La propuesta de puntuación de 0 a 10 puede servir para comunicar el resultado general del proyecto, pero debe mantenerse separada de cualquier declaración oficial de conformidad WCAG.
 
-Detección de imágenes sin texto alternativo.
+## 10. Metodología de evaluación
 
-Identificación de campos de formulario sin etiquetas.
+La auditoría seguirá estas fases:
 
-Comprobación de determinados contrastes.
+### 10.1. Selección de páginas
 
-Detección de elementos sin nombres accesibles.
+Se seleccionarán páginas que representen distintos tipos de contenido y funciones, por ejemplo:
 
-Identificación de problemas estructurales del HTML.
+- Página principal.
+- Páginas informativas.
+- Formularios.
+- Páginas con imágenes y contenido multimedia.
+- Páginas con elementos interactivos.
 
-### 8.3. Revisión manual
+### 10.2. Análisis automático
 
-Algunas cuestiones requieren intervención humana, ya que no pueden comprobarse de forma fiable mediante herramientas automáticas.
+Se ejecutarán las comprobaciones que puedan automatizarse, como la detección de imágenes sin texto alternativo, campos de formulario sin etiquetas, determinados problemas de contraste, elementos sin nombre accesible y errores estructurales del HTML.
 
-Por ejemplo:
+### 10.3. Revisión manual
 
-Si un texto alternativo describe correctamente una imagen.
+Se revisarán los aspectos que no pueden comprobarse de forma fiable de manera automática, como la adecuación del texto alternativo, el sentido del orden de lectura, la claridad de los enlaces, la utilidad de los mensajes de error y la lógica de la navegación.
 
-Si el orden de lectura tiene sentido.
+### 10.4. Registro de resultados
 
-Si los enlaces son comprensibles en su contexto.
+Cada incidencia deberá registrar, como mínimo:
 
-Si los mensajes de error ayudan realmente al usuario.
+- Página donde aparece.
+- Elemento afectado.
+- Criterio WCAG relacionado, si corresponde.
+- Categoría de evaluación.
+- Estado de la comprobación.
+- Nivel de gravedad.
+- Descripción del problema.
+- Recomendación para solucionarlo.
 
-Si la navegación resulta lógica y sencilla.
+### 10.5. Elaboración del informe
 
-### 8.4. Registro de resultados
+El informe final incluirá:
 
-Cada problema detectado debe almacenarse con información suficiente para facilitar su revisión.
+- Puntuación global de 0 a 10.
+- Puntuación de cada categoría.
+- Peso aplicado a cada categoría.
+- Cobertura de la evaluación.
+- Número de comprobaciones correctas, errores, no aplicables y revisiones manuales pendientes.
+- Errores agrupados por gravedad.
+- Criterios WCAG relacionados.
+- Recomendaciones de mejora.
 
-Se recomienda registrar:
+## 11. Métricas para evaluar la evolución
 
-Página donde aparece el problema.
+Para comprobar si la accesibilidad mejora con el tiempo, se pueden comparar:
 
-Elemento HTML afectado.
+- Número total de errores detectados.
+- Número de errores críticos y altos pendientes.
+- Puntuación global y puntuaciones por categoría.
+- Porcentaje de comprobaciones superadas.
+- Número de errores corregidos.
+- Número de errores nuevos.
+- Número de revisiones manuales pendientes.
+- Cobertura de la auditoría.
 
-Criterio WCAG relacionado.
+La comparación debe realizarse, siempre que sea posible, sobre las mismas páginas, criterios y condiciones de evaluación. Si cambia el conjunto de comprobaciones o su ponderación, deberá indicarse en el informe, ya que las puntuaciones podrían dejar de ser directamente comparables.
 
-Descripción del error.
+## 12. Limitaciones del sistema
 
-Nivel de gravedad.
+Este sistema ofrece una visión organizada del resultado de las comprobaciones, pero presenta limitaciones:
 
-Estado de la comprobación.
+1. No todos los criterios WCAG pueden comprobarse automáticamente.
+2. Una herramienta puede detectar que falta un texto alternativo, pero no siempre puede determinar si el texto existente describe correctamente la imagen.
+3. La puntuación depende de las páginas seleccionadas y de las comprobaciones incluidas.
+4. Los pesos y umbrales son decisiones internas del proyecto y pueden necesitar revisión.
+5. Una puntuación elevada no garantiza que todas las personas puedan utilizar correctamente el sitio.
+6. La puntuación no sustituye una evaluación completa de conformidad WCAG ni las obligaciones legales que correspondan.
+7. Las pruebas deben complementarse con revisión manual y, cuando sea posible, pruebas con personas usuarias y tecnologías de asistencia.
 
-Recomendación para solucionarlo.
+Por estas razones, el auditor debe presentarse como una herramienta de apoyo para detectar barreras y orientar mejoras, no como una certificación oficial de accesibilidad.
 
-### 8.5. Elaboración del informe
+## 13. Conclusiones
 
-Finalmente, el auditor generará un informe que reúna los resultados de todas las comprobaciones.
+El sistema de métricas permite transformar las comprobaciones de accesibilidad en resultados medibles y comprensibles. La propuesta utiliza cinco categorías relacionadas con los principios POUR y con las áreas de evaluación descritas en los documentos de estándares y SOTA.
 
-El informe debe incluir una puntuación orientativa, el número de errores detectados, su clasificación por gravedad y las recomendaciones de mejora.
+La puntuación ponderada de 0 a 10 facilita la comunicación del estado general de una web, mientras que la clasificación de errores y el registro de cobertura ayudan a interpretar el resultado y priorizar las correcciones.
 
-## 9. Métricas para evaluar la evolución
+Los pesos y umbrales definidos son una propuesta interna y deberán revisarse si las pruebas del auditor muestran que no representan adecuadamente los problemas detectados. En cualquier caso, la puntuación debe acompañarse de los resultados detallados y no confundirse con los niveles oficiales de conformidad WCAG.
 
-El sistema también debe permitir comprobar si la accesibilidad mejora con el paso del tiempo.
+## 14. Referencias y fuentes consultadas
 
-Para ello, se pueden utilizar diferentes indicadores:
+Las fuentes siguientes sirven de base para las categorías, los principios y la metodología descritos. La ponderación, la fórmula de 0 a 10 y los umbrales son decisiones metodológicas del proyecto, no requisitos establecidos por estas fuentes.
 
-Número total de errores: permite conocer cuántos problemas se han detectado.
+**Documentos del proyecto**
 
-Errores críticos pendientes: muestra los problemas que necesitan atención prioritaria.
+1. *01. Estándares y normativa de accesibilidad web*. Documento de trabajo del proyecto Auditor WCAG. Consultado el 11 de diciembre de 2026.
+2. *02. Estado del arte (SOTA) sobre accesibilidad web*. Documento de trabajo del proyecto Auditor WCAG. Consultado el 11 de diciembre de 2026.
 
-Porcentaje de comprobaciones superadas: permite observar la evolución de los resultados.
+**Estándares y documentación del W3C**
 
-Errores corregidos: indica cuántos problemas se han solucionado.
+3. W3C. *Web Content Accessibility Guidelines (WCAG) 2.2*.  
+   https://www.w3.org/TR/WCAG22/  
+   Fecha de consulta: 11 de diciembre de 2026.
 
-Errores nuevos: identifica los problemas que aparecen después de una modificación.
+4. W3C WAI. *Understanding the Four Principles of Accessibility*.  
+   https://www.w3.org/WAI/WCAG22/Understanding/intro.html  
+   Fecha de consulta: 11 de diciembre de 2026.
 
-Porcentaje de revisiones manuales pendientes: permite conocer qué parte del análisis todavía necesita intervención humana.
+5. W3C WAI. *Understanding Conformance*.  
+   https://www.w3.org/WAI/WCAG22/Understanding/conformance  
+   Fecha de consulta: 11 de diciembre de 2026.
 
-La comparación debe realizarse utilizando las mismas páginas, criterios y condiciones de evaluación siempre que sea posible.
+6. W3C. *Accessible Rich Internet Applications (WAI-ARIA) 1.2*.  
+   https://www.w3.org/TR/wai-aria-1.2/  
+   Fecha de consulta: 11 de diciembre de 2026.
 
-## 10. Limitaciones del sistema de métricas
+7. W3C. *Guidance on Applying WCAG 2 to Non-Web Information and Communications Technologies (WCAG2ICT)*.  
+   https://www.w3.org/TR/wcag2ict-22/  
+   Fecha de consulta: 11 de diciembre de 2026.
 
-Aunque un sistema de auditoría automática permite detectar numerosos problemas, presenta algunas limitaciones.
+8. W3C. *W3C Accessibility Guidelines (WCAG) 3.0 — Working Draft*.  
+   https://www.w3.org/TR/wcag-3.0/  
+   Fecha de consulta: 11 de diciembre de 2026. Se consulta como referencia de evolución y no como estándar final aplicable a la puntuación.
 
-Entre las más importantes destacan:
+**Normativa y referencias europeas**
 
-No todos los criterios WCAG pueden comprobarse automáticamente.
+9. ETSI. *EN 301 549 — Accessibility requirements for ICT products and services*.  
+   https://www.etsi.org/standards  
+   Fecha de consulta: 11 de diciembre de 2026.
 
-Una herramienta puede detectar la ausencia de texto alternativo, pero no siempre puede determinar si el texto existente es adecuado.
-
-Los resultados pueden variar según las páginas seleccionadas y las condiciones del análisis.
-
-Una puntuación elevada no garantiza que todas las personas puedan utilizar correctamente el sitio web.
-
-Las pruebas automáticas deben complementarse con revisiones manuales y, cuando sea posible, pruebas con personas usuarias y tecnologías de apoyo.
-
-Los resultados deben interpretarse teniendo en cuenta el contexto y las funcionalidades de cada página.
-
-Por este motivo, el auditor debe presentarse como una herramienta de apoyo para mejorar la accesibilidad, no como un sustituto de una auditoría completa.
-
-La puntuación global debe interpretarse junto con el detalle de los errores, su gravedad y los criterios evaluados. Un único porcentaje facilita la lectura general, pero no explica por sí solo qué barreras encuentra una persona ni qué cambios deben priorizarse.
-
-## 11. Conclusiones
-
-El sistema de métrica es una parte fundamental del auditor WCAG porque permite transformar las comprobaciones de accesibilidad en resultados medibles, organizados y comprensibles.
-
-La utilización de indicadores, clasificaciones de errores y puntuaciones orientativas facilita la identificación de problemas y ayuda a establecer prioridades de corrección.
-
-Sin embargo, la accesibilidad web no puede reducirse únicamente a una puntuación. Es necesario combinar las pruebas automáticas con evaluaciones manuales y comprobar que las páginas pueden utilizarse correctamente mediante diferentes dispositivos, navegadores y tecnologías de apoyo.
-
-En definitiva, el objetivo principal del sistema de métrica es proporcionar información fiable que permita mejorar progresivamente la accesibilidad y la experiencia de todas las personas usuarias.
-
-## 12. Referencias y documentación
-
-W3C – Web Content Accessibility Guidelines (WCAG) 2.2: https://www.w3.org/TR/WCAG22/
-
-W3C – Understanding WCAG 2.2: https://www.w3.org/WAI/WCAG22/Understanding/
-
-W3C – Evaluating Web Accessibility Overview: https://www.w3.org/WAI/test-evaluate/
-
-W3C – Easy Checks: https://www.w3.org/WAI/test-evaluate/preliminary/
-
-W3C – Accessibility Evaluation Tools List: https://www.w3.org/WAI/ER/tools/
+**Nota metodológica:** antes de utilizar el sistema para comparar auditorías reales, el equipo deberá probar las categorías y sus pesos con un conjunto de páginas representativas. Cualquier modificación de pesos, umbrales o comprobaciones deberá quedar registrada y fechada.
